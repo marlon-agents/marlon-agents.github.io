@@ -1,1305 +1,457 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Marlon Ferreira ✦ Software Engineer, AI Systems &amp; HealthTech</title>
-  
-  <!-- SEO & Social Meta Tags -->
-  <meta name="description" content="Software Engineer & AI Systems Architect specialized in Multi-Agent Systems, Vision LLMs, HealthTech, and 3D Interactive Web. Creator of MedAsclepio and Startup Asclepio.">
-  <meta name="keywords" content="Marlon Ferreira, Wondering, MedAsclepio, Software Engineer, Artificial Intelligence, Multi-Agent Systems, HealthTech, Three.js, Python, FastAPI, Vision LLM, Decifrando Dados">
+  <title>Marlon Ferreira — Software Engineer &amp; AI Systems</title>
+
+  <meta name="description" content="Portfolio of Marlon Ferreira: software engineer focused on multi-agent AI systems, HealthTech and open source. Creator of the Reforma Tributária tools built on Brazil's official tax calculators, Open Source Store and the Decifrando Dados newsletter.">
   <meta name="author" content="Marlon Ferreira">
 
-  <!-- Open Graph / LinkedIn -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://marlonferreira1800-hue.github.io/en/">
-  <meta property="og:title" content="Marlon Ferreira ✦ Software Engineer, AI Systems &amp; HealthTech">
-  <meta property="og:description" content="Building the curious, intelligent alternative for digital health, computer vision, and multi-agent systems.">
+  <meta property="og:title" content="Marlon Ferreira — Software Engineer &amp; AI Systems">
+  <meta property="og:description" content="Multi-agent AI systems, HealthTech and open source: Reforma Tributária tools, Open Source Store, YC Discuss, the Asclépio ecosystem and the Decifrando Dados newsletter.">
   <meta property="og:image" content="../assets/banner.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
 
-  <!-- Favicon SVG (Wondering Star) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23FF5722' d='M16 2 L19.5 12.5 L30 16 L19.5 19.5 L16 30 L12.5 19.5 L2 16 L12.5 12.5 Z'/><circle cx='13' cy='15' r='1.5' fill='%23FFFFFF'/><circle cx='19' cy='15' r='1.5' fill='%23FFFFFF'/></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23f5f1e8'/><text x='50' y='68' font-size='58' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' fill='%231f5c40'>M</text></svg>">
+  <link rel="alternate" hreflang="pt-BR" href="https://marlonferreira1800-hue.github.io/">
+  <link rel="alternate" hreflang="en" href="https://marlonferreira1800-hue.github.io/en/">
 
-  <!-- Google Fonts: Plus Jakarta Sans + Newsreader + Inter + Roboto Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <!-- FontAwesome 6 Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-  <!-- Wondering Design System Stylesheet -->
   <link rel="stylesheet" href="../css/style.css">
+  <noscript><style>.reveal,.hero .anim{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
-  <!-- Ambient Glows -->
-  <div class="ambient-glow">
-    <div class="ambient-circle-1"></div>
-    <div class="ambient-circle-2"></div>
-  </div>
+  <div id="progress" aria-hidden="true"></div>
 
-  <!-- FLOATING WONDERING NAVBAR -->
-  <header class="navbar">
-    <nav class="nav-container">
-      <a href="#home" class="nav-brand">
-        <svg class="star-icon" viewBox="0 0 32 32">
-          <path fill="currentColor" d="M16 2 L19.5 12.5 L30 16 L19.5 19.5 L16 30 L12.5 19.5 L2 16 L12.5 12.5 Z"/>
-          <circle cx="13" cy="15" r="1.5" fill="#FFFFFF"/>
-          <circle cx="19" cy="15" r="1.5" fill="#FFFFFF"/>
-        </svg>
-        <span>Marlon Ferreira<span class="brand-dot">.</span></span>
-      </a>
-
-      <ul class="nav-menu">
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#experience" class="nav-link">Trajectory</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#newsletter" class="nav-link">Newsletter</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <!-- Theme Toggle Button -->
-        <button class="btn-theme-toggle" id="themeToggleBtn" aria-label="Toggle color theme" title="Toggle theme">
-          <i class="fa-solid fa-moon"></i>
-        </button>
-
-        <!-- Language Switcher Pill -->
-        <a href="../" class="btn-lang-toggle" title="Mudar para a versão em Português">
-          <i class="fa-solid fa-globe"></i>
-          <span>PT</span>
-        </a>
-
-        <a href="https://github.com/marlonferreira1800-hue" target="_blank" rel="noopener noreferrer" class="btn-cta-wondering">
-          <i class="fa-brands fa-github"></i>
-          <span>GitHub</span>
-        </a>
-
-        <button class="mobile-toggle" aria-label="Mobile navigation menu">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </div>
-    </nav>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top">Marlon Ferreira</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#projetos">Projects</a>
+        <a href="#repositorios">Repositories</a>
+        <a href="#stack">Stack</a>
+        <a href="#trajetoria">Journey</a>
+        <a href="#sobre">About</a>
+        <a href="#contato">Contact</a>
+        <a class="lang" href="../" hreflang="pt-BR" title="Versão em português">PT</a>
+      </nav>
+    </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main>
+  <main id="top">
+    <div class="wrap">
 
-    <!-- HERO SECTION -->
-    <section id="home" class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          
-          <div class="hero-text-col">
-            <div class="hero-status-pill">
-              <span class="status-dot"></span>
-              <span>✦ Available for engineering challenges &amp; AI systems</span>
-            </div>
-
-            <h1 class="hero-name">Marlon Ferreira</h1>
-            <h2 class="hero-headline">
-              Software Engineer &amp; Autonomous <em>Artificial Intelligence</em> Systems.
-            </h2>
-
-            <p class="hero-bio">
-              Building the curious, intelligent alternative for <strong>digital health</strong>, <strong>computer vision</strong>, <strong>multi-agent orchestration</strong>, and <strong>high-impact data products</strong>. Creator of <em>MedAsclepio</em> (active medical learning in the Wondering aesthetic), the autonomous AI desktop browser, and author of the weekly newsletter <em>Decifrando Dados</em>.
-            </p>
-
-            <div class="hero-actions">
-              <a href="#projects" class="btn-primary-wondering">
-                <span>Explore Projects</span>
-                <i class="fa-solid fa-arrow-down"></i>
-              </a>
-              <a href="#contact" class="btn-secondary-wondering">
-                <i class="fa-regular fa-paper-plane"></i>
-                <span>Get in Touch</span>
-              </a>
-            </div>
-
-            <div class="hero-socials">
-              <a href="https://duolingo-medicina.vercel.app/#app" target="_blank" rel="noopener noreferrer" class="social-pill" title="MedAsclepio App">
-                <i class="fa-solid fa-stethoscope" style="color: var(--accent-primary);"></i>
-                <span>MedAsclepio</span>
-              </a>
-              <a href="https://github.com/marlonferreira1800-hue" target="_blank" rel="noopener noreferrer" class="social-pill" title="GitHub">
-                <i class="fa-brands fa-github"></i>
-                <span>GitHub</span>
-              </a>
-              <a href="https://www.linkedin.com/newsletters/decifrando-dados-7513791689808064512/" target="_blank" rel="noopener noreferrer" class="social-pill" title="LinkedIn">
-                <i class="fa-brands fa-linkedin"></i>
-                <span>Newsletter</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Tactile Profile / Status Box -->
-          <div class="hero-visual-col">
-            <div class="hero-tactile-card">
-              <div class="profile-header-row">
-                <img src="../assets/profile.jpg" alt="Marlon Ferreira" class="profile-avatar-img" onerror="this.onerror=null; this.src='../assets/profile.svg';">
-                <div class="profile-info">
-                  <h3>Marlon Ferreira</h3>
-                  <p>Software Engineer &amp; AI Systems</p>
-                  <span class="profile-badge-pill">
-                    <svg style="width: 12px; height: 12px;" viewBox="0 0 32 32">
-                      <path fill="currentColor" d="M16 2 L19.5 12.5 L30 16 L19.5 19.5 L16 30 L12.5 19.5 L2 16 L12.5 12.5 Z"/>
-                    </svg>
-                    Asclepio Ecosystem
-                  </span>
-                </div>
-              </div>
-
-              <div class="wondering-metrics-grid">
-                <div class="metric-card-wondering">
-                  <div class="label">PRIMARY FOCUS</div>
-                  <div class="val">Multi-Agent AI</div>
-                </div>
-                <div class="metric-card-wondering">
-                  <div class="label">CORE DOMAIN</div>
-                  <div class="val">HealthTech &amp; 3D</div>
-                </div>
-                <div class="metric-card-wondering">
-                  <div class="label">VISION LLMS</div>
-                  <div class="val">Gemini &amp; OpenCV</div>
-                </div>
-                <div class="metric-card-wondering">
-                  <div class="label">PUBLICATION</div>
-                  <div class="val">Decifrando Dados</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
+      <!-- HERO -->
+      <div class="hero">
+        <p class="kicker anim"><b>Portfolio</b> · Software Engineer · Open Source</p>
+        <h1 class="anim">Marlon Ferreira builds <span class="accent">systems that work on their own.</span></h1>
+        <p class="typed-line anim">From <span class="typed" id="typed" data-words="AI agents|multi-agent systems|open-source tools|HealthTech|3D on the web">AI agents</span><span class="caret" aria-hidden="true"></span> to products in production.</p>
+        <p class="lead anim">
+          I work at the intersection of <strong>multimodal artificial intelligence</strong>, <strong>multi-agent systems</strong>, <strong>3D computer graphics</strong> and <strong>HealthTech</strong>. Founder of <em>Startup Asclépio</em> and author of the weekly technical newsletter <em>Decifrando Dados</em>.
+        </p>
+        <div class="hero-ctas anim">
+          <a class="btn btn-solid" href="#projetos">Explore projects ↓</a>
+          <a class="btn btn-outline" href="#contato">Get in touch</a>
         </div>
+        <p class="status anim">Available for new challenges and AI projects</p>
+        <div class="hero-stats anim">
+          <div class="stat"><div class="n">50+</div><div class="l">repositories and systems on GitHub</div></div>
+          <div class="stat"><div class="n">5</div><div class="l">tools built on Brazil's official tax calculators</div></div>
+          <div class="stat"><div class="n">877</div><div class="l">YC startups cataloged on YC Discuss</div></div>
+          <div class="stat"><div class="n">200+</div><div class="l">curated apps on Open Source Store</div></div>
+        </div>
+        <p class="scroll-cue anim">Scroll to enter <span>↓</span></p>
       </div>
-    </section>
 
-    <!-- FEATURED PROJECTS SHOWCASE -->
-    <section id="projects">
-      <div class="container">
-        
-        <div style="text-align: center; margin-bottom: 55px;">
-          <span class="section-tag">✦ Engineering Case Studies</span>
-          <h2 class="section-title">Featured <span class="editorial-italic">Projects</span></h2>
-          <p class="section-subtitle" style="margin: 0 auto;">
-            Production-grade systems, decoupled architectures, and interactive solutions pairing scientific rigor with tactile design.
-          </p>
+      <!-- FEATURED PROJECTS -->
+      <section id="projetos">
+        <div class="section-head reveal">
+          <span class="num">01</span>
+          <h2>Featured projects</h2>
         </div>
-
-        <div class="featured-projects">
-
-          <div class="wondering-project-card">
-            <div>
-              <h3 class="project-card-title">
-                <a href="https://github.com/marlonferreira1800-hue/open-source-store" target="_blank" rel="noopener noreferrer">
-                  Open Source Store: App Store on GitHub Releases
-                </a>
-              </h3>
-
-              <p class="project-card-desc">
-                Open source store with 200+ curated apps to search, download and update straight from GitHub Releases in one place. 100% Rust backend with Tauri 2.0, installers for Windows, Linux and macOS, plus a web version.
-              </p>
-
-              <ul class="project-pills-list">
-                <li class="project-pill-item">Rust</li>
-                <li class="project-pill-item">Tauri 2.0</li>
-                <li class="project-pill-item">TypeScript</li>
-                <li class="project-pill-item">GitHub Releases</li>
-                <li class="project-pill-item">Cross-Platform</li>
-              </ul>
-
-              <div class="project-card-buttons">
-                <a href="https://github.com/marlonferreira1800-hue/open-source-store" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-fill">
-                  <i class="fa-brands fa-github"></i>
-                  <span>Repository</span>
-                </a>
-                <a href="https://marlonferreira1800-hue.github.io/open-source-store/" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-outline">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  <span>Web version</span>
-                </a>
-                <a href="https://github.com/marlonferreira1800-hue/open-source-store/tree/main/brag" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-outline">
-                  <i class="fa-solid fa-play"></i>
-                  <span>Full videos</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="project-visual-panel">
-              <div class="panel-header-dots">
-                <span class="panel-dot" style="background: #FF5722;"></span>
-                <span class="panel-dot" style="background: #F59E0B;"></span>
-                <span class="panel-dot" style="background: #10B981;"></span>
-              </div>
-              <a href="https://github.com/marlonferreira1800-hue/open-source-store/tree/main/brag" target="_blank" rel="noopener noreferrer">
-                <img src="https://raw.githubusercontent.com/marlonferreira1800-hue/open-source-store/main/docs/assets/demo.gif" alt="Open Source Store video demo" loading="lazy" style="width:100%; border-radius:12px; display:block;">
-              </a>
-            </div>
-          </div>
-
-          <div class="wondering-project-card">
-            <div>
-              <h3 class="project-card-title">
-                <a href="https://github.com/marlonferreira1800-hue/IDE-AGENTE" target="_blank" rel="noopener noreferrer">
-                  Swarm IDE: Agent Swarm with Visual Monitoring
-                </a>
-              </h3>
-
-              <p class="project-card-desc">
-                Desktop/web IDE built around the Swarm concept (a swarm of agents) with integrated real-time visual monitoring. Rust backend (axum + tokio) or Node.js, packageable as a native desktop app via Tauri v2.
-              </p>
-
-              <ul class="project-pills-list">
-                <li class="project-pill-item">Rust</li>
-                <li class="project-pill-item">axum + tokio</li>
-                <li class="project-pill-item">Tauri v2</li>
-                <li class="project-pill-item">Multi-Agent Systems</li>
-                <li class="project-pill-item">TypeScript</li>
-              </ul>
-
-              <div class="project-card-buttons">
-                <a href="https://github.com/marlonferreira1800-hue/IDE-AGENTE" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-fill">
-                  <i class="fa-brands fa-github"></i>
-                  <span>Repository</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="project-visual-panel">
-              <div class="panel-header-dots">
-                <span class="panel-dot" style="background: #FF5722;"></span>
-                <span class="panel-dot" style="background: #F59E0B;"></span>
-                <span class="panel-dot" style="background: #10B981;"></span>
-              </div>
-              <div class="visual-stats-grid">
-                <div class="visual-stat-item">
-                  <div class="v-label">ARCHITECTURE</div>
-                  <div class="v-value">Agent swarm</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">BACKEND</div>
-                  <div class="v-value">Rust axum + tokio</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">DESKTOP</div>
-                  <div class="v-value">Tauri v2</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">MONITORING</div>
-                  <div class="v-value">Real time</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="wondering-project-card">
-            <div>
-              <h3 class="project-card-title">
-                <a href="https://github.com/marlonferreira1800-hue/-software-factory" target="_blank" rel="noopener noreferrer">
-                  Fábrica Livre: Open Source Software Factory
-                </a>
-              </h3>
-
-              <p class="project-card-desc">
-                Open source platform that turns ideas written in plain Portuguese into complete web systems (database, API and screens) for people who don't code. Works with Antigravity, ChatGPT, Claude, Gemini and local Ollama.
-              </p>
-
-              <ul class="project-pills-list">
-                <li class="project-pill-item">TypeScript</li>
-                <li class="project-pill-item">Generative AI</li>
-                <li class="project-pill-item">No-Code</li>
-                <li class="project-pill-item">Docker</li>
-                <li class="project-pill-item">MIT</li>
-              </ul>
-
-              <div class="project-card-buttons">
-                <a href="https://github.com/marlonferreira1800-hue/-software-factory" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-fill">
-                  <i class="fa-brands fa-github"></i>
-                  <span>Repository</span>
-                </a>
-                <a href="https://marlonferreira1800-hue.github.io/-software-factory/" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-outline">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  <span>Web demo</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="project-visual-panel">
-              <div class="panel-header-dots">
-                <span class="panel-dot" style="background: #FF5722;"></span>
-                <span class="panel-dot" style="background: #F59E0B;"></span>
-                <span class="panel-dot" style="background: #10B981;"></span>
-              </div>
-              <div class="visual-stats-grid">
-                <div class="visual-stat-item">
-                  <div class="v-label">INPUT</div>
-                  <div class="v-value">Plain Portuguese</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">OUTPUT</div>
-                  <div class="v-value">Complete system</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">MODELS</div>
-                  <div class="v-value">Multi-AI + Ollama</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">LICENSE</div>
-                  <div class="v-value">MIT</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PROJECT 01: MEDASCLEPIO -->
-          <div class="wondering-project-card">
-            <div>
-              <div class="project-badge-row">
-                <span class="project-category-badge">✦ Wondering / Medical EdTech</span>
-                <span class="project-live-tag"><i class="fa-solid fa-circle" style="font-size: 0.5rem;"></i> Live on Vercel</span>
-              </div>
-
-              <h3 class="project-card-title">
-                <a href="https://duolingo-medicina.vercel.app/#app" target="_blank" rel="noopener noreferrer">
-                  MedAsclepio: Learn Medicine the way you never thought you could
-                </a>
-              </h3>
-
-              <p class="project-card-desc">
-                Active learning platform inspired by <strong>Wondering.app</strong>'s editorial warmth and <strong>Duolingo</strong>'s gamified retention. Built for doctors and medical residents during shifts, offering 3-minute hands-free audio micro-lessons, real clinical cases, FSRS spaced repetition, and full PWA offline support.
-              </p>
-
-              <ul class="project-pills-list">
-                <li class="project-pill-item">JavaScript</li>
-                <li class="project-pill-item">Wondering UI System</li>
-                <li class="project-pill-item">FSRS Algorithm</li>
-                <li class="project-pill-item">Hands-Free Audio</li>
-                <li class="project-pill-item">Installable PWA</li>
-              </ul>
-
-              <div class="project-card-buttons">
-                <a href="https://duolingo-medicina.vercel.app/#app" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-fill">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  <span>Launch MedAsclepio</span>
-                </a>
-                <a href="https://github.com/marlonferreira1800-hue/Duolingo-medicina-" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-outline">
-                  <i class="fa-brands fa-github"></i>
-                  <span>Repository</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="project-visual-panel">
-              <div class="panel-header-dots">
-                <span class="panel-dot" style="background: #FF5722;"></span>
-                <span class="panel-dot" style="background: #F59E0B;"></span>
-                <span class="panel-dot" style="background: #10B981;"></span>
-              </div>
-              <div class="visual-stats-grid">
-                <div class="visual-stat-item">
-                  <div class="v-label">STRUCTURE</div>
-                  <div class="v-value">3-min micro-courses</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">ALGORITHM</div>
-                  <div class="v-value">FSRS Spaced Rep</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">AUDIO</div>
-                  <div class="v-value">Hands-free stream</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">DESIGN</div>
-                  <div class="v-value">Wondering Warm</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PROJECT 02: STARTUP ASCLEPIO -->
-          <div class="wondering-project-card">
-            <div>
-              <div class="project-badge-row">
-                <span class="project-category-badge">✦ Autonomous Desktop &amp; Vision Agents</span>
-                <span class="project-live-tag"><i class="fa-solid fa-cube"></i> Windows .exe Release</span>
-              </div>
-
-              <h3 class="project-card-title">
-                <a href="https://github.com/marlonferreira1800-hue/Startup-Asclepio-navegador-nativo-ia-" target="_blank" rel="noopener noreferrer">
-                  Startup Asclepio: Native Autonomous AI Desktop Browser
-                </a>
-              </h3>
-
-              <p class="project-card-desc">
-                Pioneering desktop browser with an integrated multimodal AI vision agent for autonomous web task execution and spatial reasoning. Features a resilient 3-layer architecture (Engine, UI, and AI Core), orchestrating cutting-edge multimodal models (Google Gemini &amp; NVIDIA NIM) and Playwright for real-time error recovery.
-              </p>
-
-              <ul class="project-pills-list">
-                <li class="project-pill-item">Python</li>
-                <li class="project-pill-item">PySide6 (Qt)</li>
-                <li class="project-pill-item">Playwright</li>
-                <li class="project-pill-item">Vision LLMs</li>
-                <li class="project-pill-item">Google Gemini Pro</li>
-                <li class="project-pill-item">Windows .exe</li>
-              </ul>
-
-              <div class="project-card-buttons">
-                <a href="https://github.com/marlonferreira1800-hue/Startup-Asclepio-navegador-nativo-ia-" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-fill">
-                  <i class="fa-brands fa-github"></i>
-                  <span>Architecture &amp; Code</span>
-                </a>
-                <a href="https://github.com/marlonferreira1800-hue/Navegador-asclepio-ia" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-outline">
-                  <i class="fa-solid fa-download"></i>
-                  <span>Releases v1.0.4</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="project-visual-panel">
-              <div class="panel-header-dots">
-                <span class="panel-dot"></span>
-                <span class="panel-dot"></span>
-                <span class="panel-dot"></span>
-              </div>
-              <div class="visual-stats-grid">
-                <div class="visual-stat-item">
-                  <div class="v-label">DESK ENGINE</div>
-                  <div class="v-value">Qt / PySide6</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">SPATIAL VISION</div>
-                  <div class="v-value">Multimodal</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">AUTOMATION</div>
-                  <div class="v-value">Playwright CDP</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">SELF-HEALING</div>
-                  <div class="v-value">Resilient</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PROJECT 03: ASCLEPIO CLINICAL TRIAGE -->
-          <div class="wondering-project-card">
-            <div>
-              <div class="project-badge-row">
-                <span class="project-category-badge">✦ HealthTech &amp; Multi-Agent Systems</span>
-                <span class="project-live-tag"><i class="fa-solid fa-bolt"></i> Live Netlify Demo</span>
-              </div>
-
-              <h3 class="project-card-title">
-                <a href="https://asclepio-br.netlify.app/" target="_blank" rel="noopener noreferrer">
-                  Asclepio: Multi-Agent Clinical Triage &amp; Guided Anamnesis
-                </a>
-              </h3>
-
-              <p class="project-card-desc">
-                Intelligent multi-agent medical triage and guided anamnesis platform equipped with deterministic clinical guardrails and anti-hallucination validation. Includes a responsive web interface, ethical audit trail, and production-tested cloud deployment.
-              </p>
-
-              <ul class="project-pills-list">
-                <li class="project-pill-item">Python</li>
-                <li class="project-pill-item">FastAPI</li>
-                <li class="project-pill-item">Multi-Agent Systems</li>
-                <li class="project-pill-item">Clinical Guardrails</li>
-                <li class="project-pill-item">NVIDIA NIM</li>
-                <li class="project-pill-item">Netlify</li>
-              </ul>
-
-              <div class="project-card-buttons">
-                <a href="https://asclepio-br.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-fill">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  <span>Test Online (Demo)</span>
-                </a>
-                <a href="https://github.com/marlonferreira1800-hue/asclepio.br" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-outline">
-                  <i class="fa-brands fa-github"></i>
-                  <span>Source Code</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="project-visual-panel">
-              <div class="panel-header-dots">
-                <span class="panel-dot"></span>
-                <span class="panel-dot"></span>
-                <span class="panel-dot"></span>
-              </div>
-              <div class="visual-stats-grid">
-                <div class="visual-stat-item">
-                  <div class="v-label">RELIABILITY</div>
-                  <div class="v-value">Anti-Hallucination</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">GUARDRAILS</div>
-                  <div class="v-value">Deterministic</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">BACKEND</div>
-                  <div class="v-value">FastAPI Async</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">DEPLOY</div>
-                  <div class="v-value">Live Netlify</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PROJECT 04: MEDTUTOR 3D -->
-          <div class="wondering-project-card">
-            <div>
-              <div class="project-badge-row">
-                <span class="project-category-badge">✦ WebGL &amp; 3D Interactive Graphics</span>
-                <span class="project-live-tag"><i class="fa-solid fa-cube"></i> Interactive Three.js</span>
-              </div>
-
-              <h3 class="project-card-title">
-                <a href="https://github.com/marlonferreira1800-hue/asclepio-tutor" target="_blank" rel="noopener noreferrer">
-                  MedTutor 3D: Virtual Professor &amp; Immersive Medical Education
-                </a>
-              </h3>
-
-              <p class="project-card-desc">
-                Immersive learning environment featuring a real-time 3D professor avatar rendered in WebGL/Three.js. Integrates phonetic lip-sync, interactive human anatomy exploration, and a Web Audio API DSP engine that synthesizes cardiac murmurs and auscultation rhythms.
-              </p>
-
-              <ul class="project-pills-list">
-                <li class="project-pill-item">JavaScript</li>
-                <li class="project-pill-item">Three.js</li>
-                <li class="project-pill-item">WebGL Shaders</li>
-                <li class="project-pill-item">Web Audio API</li>
-                <li class="project-pill-item">3D Lip-Sync</li>
-              </ul>
-
-              <div class="project-card-buttons">
-                <a href="https://github.com/marlonferreira1800-hue/asclepio-tutor" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-fill">
-                  <i class="fa-brands fa-github"></i>
-                  <span>View on GitHub</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="project-visual-panel">
-              <div class="panel-header-dots">
-                <span class="panel-dot"></span>
-                <span class="panel-dot"></span>
-                <span class="panel-dot"></span>
-              </div>
-              <div class="visual-stats-grid">
-                <div class="visual-stat-item">
-                  <div class="v-label">RENDERER</div>
-                  <div class="v-value">Three.js WebGL</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">ANATOMY</div>
-                  <div class="v-value">Multi-Layered</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">AUDIO DSP</div>
-                  <div class="v-value">Synthesizer</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">PHONETICS</div>
-                  <div class="v-value">Real-time Lip-Sync</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PROJECT 05: ASCLEPIO FACE -->
-          <div class="wondering-project-card">
-            <div>
-              <div class="project-badge-row">
-                <span class="project-category-badge">✦ Computer Vision &amp; Edge AI</span>
-                <span class="project-live-tag"><i class="fa-solid fa-shield-halved"></i> 100% Local &amp; Private</span>
-              </div>
-
-              <h3 class="project-card-title">
-                <a href="https://github.com/marlonferreira1800-hue/asclepio.face" target="_blank" rel="noopener noreferrer">
-                  Asclepio Face: Computer Vision &amp; Physiological Biometrics
-                </a>
-              </h3>
-
-              <p class="project-card-desc">
-                Computer vision application for real-time physiological activation tracking via standard webcams with 100% local processing. No images or biometric vectors leave the machine, guaranteeing strict compliance with health data privacy regulations.
-              </p>
-
-              <ul class="project-pills-list">
-                <li class="project-pill-item">Python</li>
-                <li class="project-pill-item">OpenCV</li>
-                <li class="project-pill-item">Facial Landmarks</li>
-                <li class="project-pill-item">Encrypted SQLite</li>
-                <li class="project-pill-item">Edge Computing</li>
-              </ul>
-
-              <div class="project-card-buttons">
-                <a href="https://github.com/marlonferreira1800-hue/asclepio.face" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-fill">
-                  <i class="fa-brands fa-github"></i>
-                  <span>Source on GitHub</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="project-visual-panel">
-              <div class="panel-header-dots">
-                <span class="panel-dot"></span>
-                <span class="panel-dot"></span>
-                <span class="panel-dot"></span>
-              </div>
-              <div class="visual-stats-grid">
-                <div class="visual-stat-item">
-                  <div class="v-label">PRIVACY</div>
-                  <div class="v-value">Zero Cloud</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">FRAMEWORK</div>
-                  <div class="v-value">OpenCV ML</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">LATENCY</div>
-                  <div class="v-value">&lt; 15ms</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">STORAGE</div>
-                  <div class="v-value">Local SQLite</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PROJECT 06: DECIFRANDO DADOS -->
-          <div class="wondering-project-card">
-            <div>
-              <div class="project-badge-row">
-                <span class="project-category-badge">✦ Data Engineering &amp; Publishing</span>
-                <span class="project-live-tag"><i class="fa-solid fa-newspaper"></i> LinkedIn Newsletter</span>
-              </div>
-
-              <h3 class="project-card-title">
-                <a href="https://www.linkedin.com/newsletters/decifrando-dados-7513791689808064512/" target="_blank" rel="noopener noreferrer">
-                  Decifrando Dados: Newsletter &amp; Automated Pipeline
-                </a>
-              </h3>
-
-              <p class="project-card-desc">
-                Complete editorial ecosystem for the official newsletter <em>Decifrando Dados</em> ("Smart people are cooler."). Features an automated Python pipeline compiling weekly articles into three simultaneous deliverables: responsive HTML, publication-grade PDF, and feed-ready LinkedIn posts.
-              </p>
-
-              <ul class="project-pills-list">
-                <li class="project-pill-item">Python</li>
-                <li class="project-pill-item">Data Pipelines</li>
-                <li class="project-pill-item">PDF &amp; HTML Compilers</li>
-                <li class="project-pill-item">LinkedIn Automation</li>
-              </ul>
-
-              <div class="project-card-buttons">
-                <a href="https://www.linkedin.com/newsletters/decifrando-dados-7513791689808064512/" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-fill">
-                  <i class="fa-brands fa-linkedin"></i>
-                  <span>Subscribe on LinkedIn</span>
-                </a>
-                <a href="https://github.com/marlonferreira1800-hue/decifrando-dados-newsletter" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-outline">
-                  <i class="fa-brands fa-github"></i>
-                  <span>Compiler Repository</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="project-visual-panel">
-              <div class="panel-header-dots">
-                <span class="panel-dot"></span>
-                <span class="panel-dot"></span>
-                <span class="panel-dot"></span>
-              </div>
-              <div class="visual-stats-grid">
-                <div class="visual-stat-item">
-                  <div class="v-label">STRUCTURE</div>
-                  <div class="v-value">5 Rigorous Blocks</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">PERSPECTIVES</div>
-                  <div class="v-value">Tech · Finance · Biz</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">COMPILATION</div>
-                  <div class="v-value">HTML + PDF + Feed</div>
-                </div>
-                <div class="visual-stat-item">
-                  <div class="v-label">READ TIME</div>
-                  <div class="v-value">3 to 4 min</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- OTHER OPEN SOURCE REPOSITORIES -->
-    <section id="other-projects" style="padding-top: 30px;">
-      <div class="container">
-        
-        <div style="text-align: center; margin-bottom: 40px;">
-          <span class="section-tag">✦ Open Source Archive</span>
-          <h2 class="section-title">More Projects &amp; <span class="editorial-italic">Tools</span></h2>
-          <p class="section-subtitle" style="margin: 0 auto 30px;">
-            A curated collection of AI agents, cognitive tools, and experimental repositories built by Marlon Ferreira.
-          </p>
-
-          <!-- Filter Tabs -->
-          <div class="filter-tabs-wondering">
-            <button class="filter-btn-wondering active" data-filter="all">All Projects</button>
-            <button class="filter-btn-wondering" data-filter="ai">AI &amp; Agents</button>
-            <button class="filter-btn-wondering" data-filter="health">HealthTech &amp; Medicine</button>
-            <button class="filter-btn-wondering" data-filter="desktop">Desktop &amp; Automation</button>
-            <button class="filter-btn-wondering" data-filter="opensource">Open Source</button>
-          </div>
-        </div>
-
-        <div class="repos-grid-wondering">
-
-          <div class="repo-card-wondering" data-category="opensource">
-            <div>
-              <div class="repo-card-top-row">
-                <i class="fa-solid fa-star repo-star-icon"></i>
-                <div class="repo-card-links">
-                  <a href="https://github.com/marlonferreira1800-hue/minecrafto-rust" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                </div>
-              </div>
-              <h4 class="repo-card-title">
-                <a href="https://github.com/marlonferreira1800-hue/minecrafto-rust" target="_blank" rel="noopener noreferrer">minecrafto-rust</a>
-              </h4>
-              <p class="repo-card-desc">
-                Clean-room reimplementation of the Minecraft Java Edition architecture and mechanics entirely in Rust, compiled to WebAssembly and rendered in the browser with WebGL2.
-              </p>
-            </div>
-            <ul class="repo-tech-badges">
-              <li>Rust</li>
-              <li>WebAssembly</li>
-              <li>WebGL2</li>
-            </ul>
-          </div>
-
-          <div class="repo-card-wondering" data-category="ai opensource">
-            <div>
-              <div class="repo-card-top-row">
-                <i class="fa-solid fa-star repo-star-icon"></i>
-                <div class="repo-card-links">
-                  <a href="https://github.com/marlonferreira1800-hue/decifrando-dados-stack" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                </div>
-              </div>
-              <h4 class="repo-card-title">
-                <a href="https://github.com/marlonferreira1800-hue/decifrando-dados-stack" target="_blank" rel="noopener noreferrer">decifrando-dados-stack</a>
-              </h4>
-              <p class="repo-card-desc">
-                Public portal and AI editorial studio for the Decifrando Dados newsletter: FastAPI + Pydantic AI backend with a guardrailed editorial agent, Celery/Redis and hybrid RAG.
-              </p>
-            </div>
-            <ul class="repo-tech-badges">
-              <li>Python</li>
-              <li>FastAPI</li>
-              <li>Pydantic AI</li>
-              <li>RAG</li>
-            </ul>
-          </div>
-
-          <!-- Card 1: Agente Asclepio -->
-          <div class="repo-card-wondering" data-category="ai opensource">
-            <div>
-              <div class="repo-card-top-row">
-                <i class="fa-solid fa-star repo-star-icon"></i>
-                <div class="repo-card-links">
-                  <a href="https://github.com/marlonferreira1800-hue/agente-asclepio" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                </div>
-              </div>
-              <h4 class="repo-card-title">
-                <a href="https://github.com/marlonferreira1800-hue/agente-asclepio" target="_blank" rel="noopener noreferrer">agente-asclepio</a>
-              </h4>
-              <p class="repo-card-desc">
-                ⚡ Autonomous AI software developer and end-to-end problem solver driven by Hermes Agent and Gemini Pro.
-              </p>
-            </div>
-            <ul class="repo-tech-badges">
-              <li>Python</li>
-              <li>Hermes Agent</li>
-              <li>Gemini API</li>
-            </ul>
-          </div>
-
-          <!-- Card 2: Asclepio Skills & Plugins -->
-          <div class="repo-card-wondering" data-category="ai opensource">
-            <div>
-              <div class="repo-card-top-row">
-                <i class="fa-solid fa-star repo-star-icon"></i>
-                <div class="repo-card-links">
-                  <a href="https://github.com/marlonferreira1800-hue/asclepio-skills-and-plugins" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                </div>
-              </div>
-              <h4 class="repo-card-title">
-                <a href="https://github.com/marlonferreira1800-hue/asclepio-skills-and-plugins" target="_blank" rel="noopener noreferrer">asclepio-skills-and-plugins</a>
-              </h4>
-              <p class="repo-card-desc">
-                Cognitive plugins and skills for ChatGPT/Codex/AGY focused on active learning, medicine, visual synthesis, and automated content.
-              </p>
-            </div>
-            <ul class="repo-tech-badges">
-              <li>Python</li>
-              <li>Cognitive Skills</li>
-              <li>Workflows</li>
-            </ul>
-          </div>
-
-          <!-- Card 3: Chat Navegador -->
-          <div class="repo-card-wondering" data-category="desktop ai">
-            <div>
-              <div class="repo-card-top-row">
-                <i class="fa-solid fa-star repo-star-icon"></i>
-                <div class="repo-card-links">
-                  <a href="https://github.com/marlonferreira1800-hue/chat-navegador-" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                </div>
-              </div>
-              <h4 class="repo-card-title">
-                <a href="https://github.com/marlonferreira1800-hue/chat-navegador-" target="_blank" rel="noopener noreferrer">chat-navegador-</a>
-              </h4>
-              <p class="repo-card-desc">
-                Multimodal in-browser chat assistant for dynamic webpage inspection, summarization, and action dispatch.
-              </p>
-            </div>
-            <ul class="repo-tech-badges">
-              <li>Python</li>
-              <li>Multimodal Chat</li>
-              <li>DOM Parser</li>
-            </ul>
-          </div>
-
-          <!-- Card 4: Open Source Presentation IA -->
-          <div class="repo-card-wondering" data-category="ai opensource">
-            <div>
-              <div class="repo-card-top-row">
-                <i class="fa-solid fa-star repo-star-icon"></i>
-                <div class="repo-card-links">
-                  <a href="https://github.com/marlonferreira1800-hue/Open-source-Presetation-ia-" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                </div>
-              </div>
-              <h4 class="repo-card-title">
-                <a href="https://github.com/marlonferreira1800-hue/Open-source-Presetation-ia-" target="_blank" rel="noopener noreferrer">Open-source-Presentation-ia</a>
-              </h4>
-              <p class="repo-card-desc">
-                Open-source AI-assisted slide deck generator for rapid narrative drafting and modern visual formatting.
-              </p>
-            </div>
-            <ul class="repo-tech-badges">
-              <li>JavaScript</li>
-              <li>Slide Generator</li>
-              <li>AI Deck</li>
-            </ul>
-          </div>
-
-          <!-- Card 5: Open Source Tome -->
-          <div class="repo-card-wondering" data-category="ai opensource">
-            <div>
-              <div class="repo-card-top-row">
-                <i class="fa-solid fa-star repo-star-icon"></i>
-                <div class="repo-card-links">
-                  <a href="https://github.com/marlonferreira1800-hue/Open-source-Tome" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                </div>
-              </div>
-              <h4 class="repo-card-title">
-                <a href="https://github.com/marlonferreira1800-hue/Open-source-Tome" target="_blank" rel="noopener noreferrer">Open-source-Tome</a>
-              </h4>
-              <p class="repo-card-desc">
-                Open alternative for dynamic storytelling and AI-enriched interactive document authoring.
-              </p>
-            </div>
-            <ul class="repo-tech-badges">
-              <li>JavaScript</li>
-              <li>Storytelling</li>
-              <li>Generative UI</li>
-            </ul>
-          </div>
-
-          <!-- Card 6: Dados e Inteligência Artificial -->
-          <div class="repo-card-wondering" data-category="opensource">
-            <div>
-              <div class="repo-card-top-row">
-                <i class="fa-solid fa-star repo-star-icon"></i>
-                <div class="repo-card-links">
-                  <a href="https://github.com/marlonferreira1800-hue/Dados-e-Intelig-ncia-artificial-" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                </div>
-              </div>
-              <h4 class="repo-card-title">
-                <a href="https://github.com/marlonferreira1800-hue/Dados-e-Intelig-ncia-artificial-" target="_blank" rel="noopener noreferrer">Data-Science-and-AI</a>
-              </h4>
-              <p class="repo-card-desc">
-                Hands-on laboratory for Machine Learning algorithms, predictive analytics, and end-to-end data pipelines.
-              </p>
-            </div>
-            <ul class="repo-tech-badges">
-              <li>Python</li>
-              <li>Data Science</li>
-              <li>Machine Learning</li>
-            </ul>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SKILLS SECTION -->
-    <section id="skills">
-      <div class="container">
-        
-        <div style="text-align: center; margin-bottom: 50px;">
-          <span class="section-tag">✦ Technical Competencies</span>
-          <h2 class="section-title">Skills &amp; <span class="editorial-italic">Technologies</span></h2>
-          <p class="section-subtitle" style="margin: 0 auto;">
-            Engineering acumen grounded in distributed reliability, deterministic safety, and real-time computation.
-          </p>
-        </div>
-
-        <div class="skills-grid-wondering">
-          
-          <!-- Card 1: AI & Agents -->
-          <div class="skill-card-wondering">
-            <div class="skill-card-header">
-              <div class="skill-star-badge">
-                <i class="fa-solid fa-brain"></i>
-              </div>
-              <h3 class="skill-card-title">AI &amp; Multi-Agents</h3>
-            </div>
-            <ul class="skill-items-list">
-              <li class="skill-item-row">
-                <span>✦ Multi-Agent Systems</span>
-                <span class="skill-pill-tag">Advanced</span>
-              </li>
-              <li class="skill-item-row">
-                <span>✦ Vision LLMs (Google Gemini)</span>
-                <span class="skill-pill-tag">Specialist</span>
-              </li>
-              <li class="skill-item-row">
-                <span>✦ NVIDIA NIM &amp; Llama 3</span>
-                <span class="skill-pill-tag">Production</span>
-              </li>
-              <li class="skill-item-row">
-                <span>✦ Deterministic Guardrails</span>
-                <span class="skill-pill-tag">Core</span>
-              </li>
-              <li class="skill-item-row">
-                <span>✦ Tool &amp; Prompt Engineering</span>
-                <span class="skill-pill-tag">Mastery</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Card 2: Backend & Desktop -->
-          <div class="skill-card-wondering">
-            <div class="skill-card-header">
-              <div class="skill-star-badge">
-                <i class="fa-solid fa-server"></i>
-              </div>
-              <h3 class="skill-card-title">Backend &amp; Desktop</h3>
-            </div>
-            <ul class="skill-items-list">
-              <li class="skill-item-row">
-                <span>✦ Python (FastAPI &amp; AsyncIO)</span>
-                <span class="skill-pill-tag">Advanced</span>
-              </li>
-              <li class="skill-item-row">
-                <span>✦ PySide6 (Qt) Desktop</span>
-                <span class="skill-pill-tag">Native</span>
-              </li>
-              <li class="skill-item-row">
-                <span>✦ Playwright CDP &amp; Automation</span>
-                <span class="skill-pill-tag">Autonomous</span>
-              </li>
-              <li class="skill-item-row">
-                <span>✦ Pydantic v2 &amp; Schema Validation</span>
-                <span class="skill-pill-tag">Rigor</span>
-              </li>
-              <li class="skill-item-row">
-                <span>✦ SQLite &amp; Edge Persistence</span>
-                <span class="skill-pill-tag">Local</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Card 3: 3D & Computer Vision -->
-          <div class="skill-card-wondering">
-            <div class="skill-card-header">
-              <div class="skill-star-badge">
-                <i class="fa-solid fa-cube"></i>
-              </div>
-              <h3 class="skill-card-title">3D &amp; Computer Vision</h3>
-            </div>
-            <ul class="skill-items-list">
-              <li class="skill-item-row">
-                <span>✦ Three.js &amp; WebGL 3D</span>
-                <span class="skill-pill-tag">Graphics</span>
-              </li>
-              <li class="skill-item-row">
-                <span>✦ OpenCV &amp; Optical Biometrics</span>
-                <span class="skill-pill-tag">Real-Time</span>
-              </li>
-              <li class="skill-item-row">
-                <span>✦ Web Audio API (Clinical DSP)</span>
-                <span class="skill-pill-tag">DSP</span>
-              </li>
-              <li class="skill-item-row">
-                <span>✦ Modern JavaScript / TypeScript</span>
-                <span class="skill-pill-tag">Frontend</span>
-              </li>
-              <li class="skill-item-row">
-                <span>✦ Wondering UI &amp; Micro-Interactions</span>
-                <span class="skill-pill-tag">UI/UX</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Card 4: Data Engineering & DevOps -->
-          <div class="skill-card-wondering">
-            <div class="skill-card-header">
-              <div class="skill-star-badge">
-                <i class="fa-solid fa-gears"></i>
-              </div>
-              <h3 class="skill-card-title">Data Engineering</h3>
-            </div>
-            <ul class="skill-items-list">
-              <li class="skill-item-row">
-                <span>✦ Python ETL/ELT Pipelines</span>
-                <span class="skill-pill-tag">Pipelines</span>
-              </li>
-              <li class="skill-item-row">
-                <span>✦ Multi-Format Compilers</span>
-                <span class="skill-pill-tag">Autonomous</span>
-              </li>
-              <li class="skill-item-row">
-                <span>✦ Git &amp; GitHub Actions</span>
-                <span class="skill-pill-tag">CI/CD</span>
-              </li>
-              <li class="skill-item-row">
-                <span>✦ Netlify, Vercel &amp; Cloud</span>
-                <span class="skill-pill-tag">Deploy</span>
-              </li>
-              <li class="skill-item-row">
-                <span>✦ Windows Executable Packaging</span>
-                <span class="skill-pill-tag">PyInstaller</span>
-              </li>
-            </ul>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- TRAJECTORY TIMELINE -->
-    <section id="experience">
-      <div class="container">
-        
-        <div style="text-align: center; margin-bottom: 50px;">
-          <span class="section-tag">✦ Professional Experience</span>
-          <h2 class="section-title">Career <span class="editorial-italic">Trajectory</span></h2>
-          <p class="section-subtitle" style="margin: 0 auto;">
-            Engineering innovative software products, technical leadership, and strategic editorial curation.
-          </p>
-        </div>
-
-        <div class="timeline-wondering">
-          
-          <div class="timeline-entry">
-            <div class="timeline-star-node">✦</div>
-            <div class="timeline-period">2024 — PRESENT</div>
-            <h3 class="timeline-role-title">Founder &amp; Lead AI Engineer</h3>
-            <h4 class="timeline-company-name">Startup Asclepio — Autonomous AI Desktop Browser</h4>
-            <div class="timeline-card-content">
-              Architecting and delivering a native desktop browser with spatial multimodal vision and autonomous web execution. Engineered a decoupled 3-layer architecture with self-healing capabilities powered by Google Gemini Pro and NVIDIA NIM models.
-            </div>
-          </div>
-
-          <div class="timeline-entry">
-            <div class="timeline-star-node">✦</div>
-            <div class="timeline-period">2024 — PRESENT</div>
-            <h3 class="timeline-role-title">Curator &amp; Lead Author</h3>
-            <h4 class="timeline-company-name">Decifrando Dados Newsletter (LinkedIn)</h4>
-            <div class="timeline-card-content">
-              Publishing a weekly briefing demystifying Data Science and AI for Tech, Banking/Fintech, and Business executives. Developed a proprietary Python compiler generating responsive HTML, publication-grade PDF, and feed-ready LinkedIn articles from a structured 5-block markdown standard.
-            </div>
-          </div>
-
-          <div class="timeline-entry">
-            <div class="timeline-star-node">✦</div>
-            <div class="timeline-period">2023 — 2024</div>
-            <h3 class="timeline-role-title">HealthTech &amp; AI Solutions Architect</h3>
-            <h4 class="timeline-company-name">MedAsclepio &amp; Digital Health Ecosystem</h4>
-            <div class="timeline-card-content">
-              Developed clinical computing platforms including MedAsclepio (active 3-minute lessons & FSRS spaced repetition), clinical multi-agent triage with deterministic guardrails (asclepio.br), 3D medical education with lip-sync (asclepio-tutor), and real-time optical biometrics (asclepio.face).
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section id="about">
-      <div class="container">
-        
-        <div class="about-grid-wondering">
-          
-          <div class="about-text-content">
-            <span class="section-tag">✦ Engineering Philosophy</span>
-            <h2 class="section-title">About <span class="editorial-italic">Marlon Ferreira</span></h2>
-            
+        <p class="section-intro reveal">Production systems, decoupled architectures and open-source tools across AI, HealthTech and computer vision.</p>
+
+        <article class="feat reveal">
+          <a class="shot" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/" target="_blank" rel="noopener noreferrer" aria-label="Open the tax reform web simulator">
+            <img src="../img/shots/simulador.jpg" alt="Screenshot of the RTC Calculator Web Simulator: General Regime vs Simples Nacional comparator" loading="lazy">
+          </a>
+          <div class="body">
+            <p class="p-num">Project // 01 <span class="badge-new">New</span></p>
+            <h3><a href="https://github.com/marlonferreira1800-hue/reforma-tributaria-mcp" target="_blank" rel="noopener noreferrer">Brazil's Federal Revenue calculators — Tax Reform</a></h3>
             <p>
-              I believe that exceptional technology is created when we unite <strong>software engineering rigor</strong>, <strong>reliable, hallucination-free AI</strong>, and <strong>empathetic, warm, and engaging design</strong>.
+              Five open-source tools (MIT license) built on the official calculators published by Brazil's Receita Federal for the tax reform (LC 214/2025): CBS, IBS, Selective Tax, Simples Nacional and DANFSe. The math always comes from the official API, never from an AI model's memory.
             </p>
+            <ul class="sub-list">
+              <li><a class="repo" href="https://github.com/marlonferreira1800-hue/reforma-tributaria-mcp" target="_blank" rel="noopener noreferrer">reforma-tributaria-mcp</a> — MCP server connecting Claude, Cursor and other AI agents to the official calculator</li>
+              <li><a class="repo" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web" target="_blank" rel="noopener noreferrer">simulador-web</a> — General Regime vs Simples Nacional comparator, unified base, XML and DANFSe PDF</li>
+              <li><a class="repo" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk" target="_blank" rel="noopener noreferrer">api-sdk</a> — unified FastAPI API, Python and TypeScript SDKs and a CLI</li>
+              <li><a class="repo" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-copiloto-mcp" target="_blank" rel="noopener noreferrer">copiloto-mcp</a> — hallucination-free AI tax copilot</li>
+              <li><a class="repo" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote" target="_blank" rel="noopener noreferrer">auditor-lote</a> — batch auditing (XML, CSV, Excel) and a 2026–2033 transition simulator</li>
+            </ul>
+            <ul class="chips"><li>Python</li><li>FastAPI</li><li>MCP</li><li>TypeScript</li><li>MIT</li></ul>
+            <p class="p-links">
+              <a href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/" target="_blank" rel="noopener noreferrer">Open the simulator</a>
+              <a href="https://github.com/marlonferreira1800-hue/reforma-tributaria-mcp" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+            </p>
+          </div>
+        </article>
 
+        <article class="feat reveal">
+          <a class="shot" href="https://marlonferreira1800-hue.github.io/yc-discuss/" target="_blank" rel="noopener noreferrer" aria-label="Open YC Discuss">
+            <img src="../img/shots/yc-discuss.jpg" alt="Screenshot of the YC Discuss home: Not a showcase. Conversation with the builders." loading="lazy">
+          </a>
+          <div class="body">
+            <p class="p-num">Project // 02 <span class="badge-new">New</span></p>
+            <h3><a href="https://marlonferreira1800-hue.github.io/yc-discuss/" target="_blank" rel="noopener noreferrer">YC Discuss — a Y Combinator startup catalog with open conversation</a></h3>
             <p>
-              Inspired by products like <em>Wondering</em> and <em>Duolingo</em>, I focus on building systems that bridge the gap between technical complexity and real human impact — whether transforming shift-based medical learning into a delightful 3-minute habit or enabling multimodal agents to navigate the open web with surgical accuracy.
+              Open-source catalog of Y Combinator startups from 2026 onward — 877 companies at launch. Not a showcase: anyone can comment on a startup's page and the founder can reply right there, via GitHub Discussions, with no server and no secrets.
             </p>
+            <ul class="chips"><li>Next.js</li><li>GitHub Pages</li><li>GitHub Discussions</li><li>Open Source</li></ul>
+            <p class="p-links">
+              <a href="https://marlonferreira1800-hue.github.io/yc-discuss/" target="_blank" rel="noopener noreferrer">Visit the site</a>
+              <a href="https://github.com/marlonferreira1800-hue/yc-discuss" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+            </p>
+          </div>
+        </article>
 
+        <article class="feat reveal">
+          <a class="shot" href="https://marlonferreira1800-hue.github.io/open-source-store/" target="_blank" rel="noopener noreferrer" aria-label="Open Open Source Store">
+            <img src="../img/shots/store.jpg" alt="Screenshot of Open Source Store: catalog of open-source apps ready to install" loading="lazy">
+          </a>
+          <div class="body">
+            <p class="p-num">Project // 03</p>
+            <h3><a href="https://github.com/marlonferreira1800-hue/open-source-store" target="_blank" rel="noopener noreferrer">Open Source Store — an app store over GitHub Releases</a></h3>
             <p>
-              To me, software is more than code: it is the craft of bringing clarity, eliminating operational friction, and making knowledge genuinely accessible.
+              Open-source store with 200+ curated apps to search, download and update straight from GitHub Releases in one place. 100% Rust backend with Tauri 2.0, SHA-256 verification and installers for Windows, Linux and macOS, plus a web version.
             </p>
+            <ul class="chips"><li>Rust</li><li>Tauri 2.0</li><li>TypeScript</li><li>Cross-platform</li><li>MIT</li></ul>
+            <p class="p-links">
+              <a href="https://github.com/marlonferreira1800-hue/open-source-store" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+              <a href="https://marlonferreira1800-hue.github.io/open-source-store/" target="_blank" rel="noopener noreferrer">Web version</a>
+              <a href="https://github.com/marlonferreira1800-hue/open-source-store/tree/main/brag" target="_blank" rel="noopener noreferrer">Full videos</a>
+            </p>
+          </div>
+        </article>
 
-            <div class="about-highlight-box">
-              <div class="highlight-stat-box">
-                <div class="h-number">10+</div>
-                <div class="h-label">GitHub Systems</div>
-              </div>
-              <div class="highlight-stat-box">
-                <div class="h-number">100%</div>
-                <div class="h-label">Guardrail-Backed AI</div>
-              </div>
+        <article class="feat reveal">
+          <a class="shot" href="https://marlonferreira1800-hue.github.io/-software-factory/" target="_blank" rel="noopener noreferrer" aria-label="Open the Fábrica Livre demo">
+            <img src="../img/shots/fabrica.jpg" alt="Screenshot of Fábrica Livre: build your business system in one minute" loading="lazy">
+          </a>
+          <div class="body">
+            <p class="p-num">Project // 04</p>
+            <h3><a href="https://github.com/marlonferreira1800-hue/-software-factory" target="_blank" rel="noopener noreferrer">Fábrica Livre — open-source software factory</a></h3>
+            <p>
+              Open-source platform that turns ideas written in plain Portuguese into complete web systems — database, API and screens — for people who don't code. Works with Antigravity, ChatGPT, Claude, Gemini, local Ollama and an offline automatic engine.
+            </p>
+            <ul class="chips"><li>TypeScript</li><li>Generative AI</li><li>No-code</li><li>Docker</li><li>MIT</li></ul>
+            <p class="p-links">
+              <a href="https://github.com/marlonferreira1800-hue/-software-factory" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+              <a href="https://marlonferreira1800-hue.github.io/-software-factory/" target="_blank" rel="noopener noreferrer">Web demo</a>
+            </p>
+          </div>
+        </article>
+
+        <div class="grid2">
+          <article class="mini reveal">
+            <p class="p-num">Project // 05</p>
+            <h3><a href="https://github.com/marlonferreira1800-hue/IDE-AGENTE" target="_blank" rel="noopener noreferrer">Swarm IDE</a></h3>
+            <p>Desktop/web IDE built around an agent swarm, with real-time visual monitoring of the orchestration. Rust backend (axum + tokio), packageable as a desktop app via Tauri v2.</p>
+            <ul class="chips"><li>Rust</li><li>Tauri v2</li><li>Multi-agent</li></ul>
+            <p class="p-links"><a href="https://github.com/marlonferreira1800-hue/IDE-AGENTE" target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
+          </article>
+
+          <article class="mini reveal">
+            <p class="p-num">Project // 06</p>
+            <h3>Startup Asclépio — autonomous browser</h3>
+            <p>Desktop browser with a native visual AI agent. 3-layer architecture, multimodal models (Gemini and NVIDIA NIM), spatial vision and self-healing.</p>
+            <ul class="chips"><li>Python</li><li>PySide6</li><li>Vision LLMs</li></ul>
+          </article>
+
+          <article class="mini reveal">
+            <p class="p-num">Project // 07</p>
+            <h3><a href="https://github.com/marlonferreira1800-hue/asclepio.br" target="_blank" rel="noopener noreferrer">Asclépio — multi-agent medical triage</a></h3>
+            <p>Medical triage and guided anamnesis with deterministic clinical guardrails and anti-hallucination validation. Responsive web interface and continuous ethical validation.</p>
+            <ul class="chips"><li>Python</li><li>FastAPI</li><li>Guardrails</li></ul>
+            <p class="p-links"><a href="https://github.com/marlonferreira1800-hue/asclepio.br" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+          </article>
+
+          <article class="mini reveal">
+            <p class="p-num">Project // 08</p>
+            <h3><a href="https://github.com/marlonferreira1800-hue/asclepio-tutor" target="_blank" rel="noopener noreferrer">MedTutor 3D</a></h3>
+            <p>Real-time 3D virtual professor in WebGL/Three.js with phonetic lip-sync, interactive anatomy layers and audio synthesis for cardiac auscultation.</p>
+            <ul class="chips"><li>Three.js</li><li>WebGL</li><li>Web Audio</li></ul>
+            <p class="p-links"><a href="https://github.com/marlonferreira1800-hue/asclepio-tutor" target="_blank" rel="noopener noreferrer">Explore on GitHub</a></p>
+          </article>
+
+          <article class="mini reveal">
+            <p class="p-num">Project // 09</p>
+            <h3><a href="https://github.com/marlonferreira1800-hue/asclepio.face" target="_blank" rel="noopener noreferrer">Asclépio Face</a></h3>
+            <p>Computer vision for real-time physiological activation analysis via webcam, with 100% local and private processing. Zero data sent to the cloud.</p>
+            <ul class="chips"><li>Python</li><li>OpenCV</li><li>Edge AI</li></ul>
+            <p class="p-links"><a href="https://github.com/marlonferreira1800-hue/asclepio.face" target="_blank" rel="noopener noreferrer">View code on GitHub</a></p>
+          </article>
+
+          <article class="mini reveal">
+            <p class="p-num">Project // 10</p>
+            <h3><a href="https://www.linkedin.com/newsletters/decifrando-dados-7513791689808064512/" target="_blank" rel="noopener noreferrer">Decifrando Dados</a></h3>
+            <p>Weekly technical newsletter and automated build suite (HTML, PDF and LinkedIn), translating AI and data for IT, banking and business readers.</p>
+            <ul class="chips"><li>Python</li><li>Pipelines</li><li>Technical writing</li></ul>
+            <p class="p-links">
+              <a href="https://www.linkedin.com/newsletters/decifrando-dados-7513791689808064512/" target="_blank" rel="noopener noreferrer">Read the newsletter</a>
+              <a href="https://github.com/marlonferreira1800-hue/decifrando-dados-newsletter" target="_blank" rel="noopener noreferrer">Compiler</a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- OTHER REPOSITORIES -->
+      <section id="repositorios">
+        <div class="section-head reveal">
+          <span class="num">02</span>
+          <h2>Other repositories</h2>
+        </div>
+        <p class="section-intro reveal">AI tools, libraries, agents and experimental projects maintained on GitHub.</p>
+
+        <table class="reveal">
+          <thead>
+            <tr><th>Repository</th><th>What it is</th><th>Stack</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://github.com/marlonferreira1800-hue/minecrafto-rust" target="_blank" rel="noopener noreferrer">minecrafto-rust</a></td>
+              <td>Clean-room reimplementation of Minecraft Java Edition's architecture and mechanics in Rust, compiled to WebAssembly and rendered in the browser with WebGL2.</td>
+              <td>Rust · WASM · WebGL2</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/marlonferreira1800-hue/Open-source-Skill" target="_blank" rel="noopener noreferrer">Open-source-Skill</a></td>
+              <td>100% Rust AI skills store (Web WASM + Tauri Desktop) with the top 150 vetted GitHub skill repos, 5-factor scoring and a security audit.</td>
+              <td>Rust · WASM · Tauri</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/marlonferreira1800-hue/Fazenda-asclepio-" target="_blank" rel="noopener noreferrer">Fazendinha</a></td>
+              <td>Cozy 16×16 pixel-art farming game built in Godot 4, with an AI farmer, shop, animals, procedural sound effects and save/load.</td>
+              <td>Godot 4 · GDScript</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/marlonferreira1800-hue/decifrando-dados-stack" target="_blank" rel="noopener noreferrer">decifrando-dados-stack</a></td>
+              <td>Public portal and AI editorial studio for the Decifrando Dados newsletter: FastAPI + Pydantic AI backend with an editorial agent under guardrails, Celery/Redis and hybrid RAG.</td>
+              <td>Python · FastAPI · RAG</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/marlonferreira1800-hue/agente-asclepio" target="_blank" rel="noopener noreferrer">agente-asclepio</a></td>
+              <td>Autonomous AI developer and end-to-end problem solver, integrated with the Hermes Agent engine and Gemini Pro models.</td>
+              <td>Python · Hermes Agent · Gemini</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/marlonferreira1800-hue/asclepio-skills-and-plugins" target="_blank" rel="noopener noreferrer">asclepio-skills-and-plugins</a></td>
+              <td>Collection of AI plugins and cognitive skills focused on education, medicine, visual summaries and content automation.</td>
+              <td>Python · Skills · Prompts</td>
+            </tr>
+            <tr>
+              <td>MedAsclepio</td>
+              <td>Gamified active micro-learning platform for medicine, with 3-minute audio micro-lessons, clinical cases and spaced repetition.</td>
+              <td>JavaScript · Gamification</td>
+            </tr>
+            <tr>
+              <td>chat-navegador</td>
+              <td>Multimodal assistant embedded in the browser for page inspection, content summarization and action execution.</td>
+              <td>Python · Multimodal</td>
+            </tr>
+            <tr>
+              <td>presentation-ia</td>
+              <td>Open-source generator of AI-assisted presentations and slide decks with automatic formatting.</td>
+              <td>JavaScript · AI</td>
+            </tr>
+            <tr>
+              <td>dados-e-ia</td>
+              <td>Hands-on lab of Machine Learning algorithms, analytical data pipelines, applied statistics and predictive models.</td>
+              <td>Python · Data Science</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- STACK -->
+      <section id="stack">
+        <div class="section-head reveal">
+          <span class="num">03</span>
+          <h2>Technologies and skills</h2>
+        </div>
+        <p class="section-intro reveal">Technical depth built on high-complexity systems, decoupled architectures and real-time processing.</p>
+
+        <div class="skills-grid">
+          <div class="skill-group reveal">
+            <h3>Artificial intelligence &amp; agents</h3>
+            <ul>
+              <li><span>Multi-agent systems</span><span>Advanced</span></li>
+              <li><span>Vision LLMs (Google Gemini)</span><span>Specialist</span></li>
+              <li><span>NVIDIA NIM &amp; Llama 3</span><span>Production</span></li>
+              <li><span>Deterministic clinical guardrails</span><span>Core</span></li>
+              <li><span>Tool &amp; prompt engineering</span><span>Fluent</span></li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Backend &amp; desktop</h3>
+            <ul>
+              <li><span>Python (FastAPI &amp; asyncio)</span><span>Advanced</span></li>
+              <li><span>PySide6 (Qt) desktop</span><span>Native</span></li>
+              <li><span>Playwright &amp; Web CDP</span><span>Automation</span></li>
+              <li><span>Pydantic v2 &amp; validation</span><span>Rigorous</span></li>
+              <li><span>SQLite &amp; local persistence</span><span>Edge</span></li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Visual computing &amp; 3D</h3>
+            <ul>
+              <li><span>Three.js &amp; WebGL 3D</span><span>Graphics</span></li>
+              <li><span>OpenCV &amp; computer vision</span><span>Real time</span></li>
+              <li><span>Web Audio API (auscultation)</span><span>DSP</span></li>
+              <li><span>Modern JavaScript / TypeScript</span><span>Frontend</span></li>
+              <li><span>Responsive UX</span><span>UI/UX</span></li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Data &amp; DevOps</h3>
+            <ul>
+              <li><span>Git &amp; GitHub Actions CI/CD</span><span>Pipelines</span></li>
+              <li><span>Multi-format compilers</span><span>Autonomous</span></li>
+              <li><span>Netlify &amp; decoupled cloud</span><span>Deploy</span></li>
+              <li><span>Data modeling &amp; pipelines</span><span>ETL/ELT</span></li>
+              <li><span>Windows packaging (.exe)</span><span>PyInstaller</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- JOURNEY -->
+      <section id="trajetoria">
+        <div class="section-head reveal">
+          <span class="num">04</span>
+          <h2>Journey</h2>
+        </div>
+        <p class="section-intro reveal">A track record of pioneering products, technical leadership and publishing.</p>
+
+        <div class="timeline">
+          <div class="t-item reveal">
+            <div class="t-when">2024 — present</div>
+            <div>
+              <h3>Founder &amp; Lead AI Engineer</h3>
+              <p class="where">Startup Asclépio — desktop browser with native AI</p>
+              <p>Conception and complete architecture of an autonomous desktop browser in Python, PySide6 and Chromium/Playwright automation. Integration with multimodal vision models for spatial navigation, dynamic form resolution and real-time self-healing.</p>
             </div>
           </div>
-
-          <div class="about-photo-wrapper">
-            <img src="../assets/banner.jpg" alt="Marlon Ferreira - Artificial Intelligence &amp; HealthTech">
+          <div class="t-item reveal">
+            <div class="t-when">2024 — present</div>
+            <div>
+              <h3>Curator &amp; official author</h3>
+              <p class="where">Decifrando Dados newsletter (LinkedIn)</p>
+              <p>Weekly creation and maintenance of the newsletter, a 3-to-4-minute read. Translating complex AI, Machine Learning and Data Engineering topics for three audiences: IT, banking/finance and business. Automated build suite generating PDF, HTML and LinkedIn texts.</p>
+            </div>
           </div>
-
+          <div class="t-item reveal">
+            <div class="t-when">2023 — 2024</div>
+            <div>
+              <h3>HealthTech &amp; AI solutions architect</h3>
+              <p class="where">Asclépio open ecosystem</p>
+              <p>Software engineering for digital health: a triage system with deterministic clinical guardrails (asclepio.br), a 3D educational environment in Three.js (asclepio-tutor) and optical biometrics through computer vision (asclepio.face).</p>
+            </div>
+          </div>
         </div>
+      </section>
 
+      <!-- ABOUT -->
+      <section id="sobre" class="about">
+        <div class="section-head reveal">
+          <span class="num">05</span>
+          <h2>About</h2>
+        </div>
+        <p class="reveal">
+          I'm passionate about building software that not only works elegantly but <strong>solves complex operational pains</strong> through intelligent agents and resilient architectures.
+        </p>
+        <p class="reveal">
+          My journey combines the rigor of <strong>decoupled-systems software development</strong> with the cutting edge of <strong>multimodal language models (Vision LLMs)</strong> and <strong>interactive 3D computer graphics on the web</strong>.
+        </p>
+        <p class="reveal">
+          I believe artificial intelligence without guardrails or tangible utility is just noise. That's why every project I build — from the desktop browser with spatial vision to clinical triage — focuses on <strong>deterministic stability, clean code and measurable impact</strong>.
+        </p>
+      </section>
+    </div>
+
+    <!-- NEWSLETTER (band) -->
+    <section id="newsletter" class="band">
+      <div class="wrap">
+        <p class="kicker reveal"><b>06</b> · Weekly content</p>
+        <blockquote class="reveal">"Smart people are cooler."</blockquote>
+        <p class="reveal">
+          Every week, the <strong>Decifrando Dados</strong> newsletter translates Data Science, AI and Machine Learning for <strong>IT</strong>, <strong>banking &amp; finance</strong> and <strong>business</strong> — no loose formulas, no fluff.
+        </p>
+        <p class="p-links reveal" style="font-weight:700">
+          <a href="https://www.linkedin.com/newsletters/decifrando-dados-7513791689808064512/" target="_blank" rel="noopener noreferrer">Subscribe for free on LinkedIn</a>
+          <a href="https://github.com/marlonferreira1800-hue/decifrando-dados-newsletter" target="_blank" rel="noopener noreferrer">View the compiler code</a>
+        </p>
       </div>
     </section>
 
-    <!-- NEWSLETTER CALLOUT -->
-    <section id="newsletter" style="padding-top: 30px; padding-bottom: 60px;">
-      <div class="container">
-        
-        <div class="wondering-callout-card">
-          <span class="section-tag">✦ Weekly Publication</span>
-          <h2 class="section-title">Newsletter <span class="editorial-italic">Decifrando Dados</span></h2>
-          <p>
-            <em>"Smart people are cooler."</em> Every week, an insightful 3-to-4-minute reading breaking down Artificial Intelligence, Data Science, and Machine Learning across <strong>Tech</strong>, <strong>Banking &amp; Finance</strong>, and <strong>Business</strong> — backed by real analogies and zero fluff.
-          </p>
-
-          <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-            <a href="https://www.linkedin.com/newsletters/decifrando-dados-7513791689808064512/" target="_blank" rel="noopener noreferrer" class="btn-primary-wondering">
-              <i class="fa-brands fa-linkedin"></i>
-              <span>Subscribe on LinkedIn</span>
-            </a>
-            <a href="https://github.com/marlonferreira1800-hue/decifrando-dados-newsletter" target="_blank" rel="noopener noreferrer" class="btn-secondary-wondering">
-              <i class="fa-brands fa-github"></i>
-              <span>Compiler Code</span>
-            </a>
-          </div>
+    <div class="wrap">
+      <!-- FEEDBACK -->
+      <section id="reconhecimento">
+        <div class="section-head reveal">
+          <span class="num">07</span>
+          <h2>Feedback and collaborations</h2>
         </div>
 
-      </div>
-    </section>
+        <blockquote class="quote reveal">
+          "Marlon's ability to take highly complex problems in computer vision and AI orchestration and turn them into a clean, functional desktop application is impressive. Engineering of the highest level."
+          <footer><b>Engineering collaborator</b> — AI &amp; multi-agent community</footer>
+        </blockquote>
 
-    <!-- CONTACT SECTION -->
-    <section id="contact">
-      <div class="container">
-        
-        <div class="wondering-callout-card">
-          <span class="section-tag">✦ Let's Connect</span>
-          <h2 class="section-title">Build the Future with <span class="editorial-italic">Intelligence</span></h2>
-          <p>
-            Have a bold HealthTech idea, looking to integrate autonomous AI agents into your workflows, or interested in consulting and partnerships? My inbox is always open:
-          </p>
+        <blockquote class="quote reveal">
+          "The Asclépio ecosystem shows a rare union of methodological rigor with real usability. The use of deterministic clinical guardrails and Three.js for medical education raises the bar for HealthTech in Brazil."
+          <footer><b>Clinical reviewer &amp; HealthTech</b> — digital medical education</footer>
+        </blockquote>
 
-          <div class="email-copy-pill">
-            <span class="email-address-text" id="emailAddressText">marlonferreira1800@gmail.com</span>
-            <button class="btn-copy-tactile" id="copyEmailBtn" aria-label="Copy email address">
-              <i class="fa-regular fa-clone"></i>
-              <span>Copy</span>
-            </button>
-          </div>
+        <blockquote class="quote reveal">
+          "Decifrando Dados is one of the few weekly reads that truly translate technology into financial and corporate impact without losing technical depth. Excellent curation."
+          <footer><b>Regular reader &amp; IT specialist</b> — banking and corporate sector</footer>
+        </blockquote>
+      </section>
+    </div>
 
-          <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
-            <a href="mailto:marlonferreira1800@gmail.com" class="btn-primary-wondering">
-              <i class="fa-regular fa-envelope"></i>
-              <span>Send Message</span>
-            </a>
-            <a href="https://github.com/marlonferreira1800-hue" target="_blank" rel="noopener noreferrer" class="btn-secondary-wondering">
-              <i class="fa-brands fa-github"></i>
-              <span>Explore GitHub</span>
-            </a>
-          </div>
+    <!-- CONTACT (dark band) -->
+    <section id="contato" class="closing">
+      <div class="wrap">
+        <p class="kicker reveal"><b>08</b> · Next step</p>
+        <h2 class="reveal">Shall we build something extraordinary?</h2>
+        <p class="reveal">
+          Whether it's custom AI agent development, HealthTech projects, technical consulting or strategic partnerships, my inbox is always open.
+        </p>
+        <div class="email-row reveal">
+          <span class="email-addr" id="email-addr">marlonferreira1800@gmail.com</span>
+          <button class="copy-btn" id="copy-email" type="button" data-done="Copied ✓">Copy</button>
         </div>
-
+        <p class="p-links reveal" style="font-weight:700">
+          <a href="mailto:marlonferreira1800@gmail.com">Send a direct message</a>
+          <a href="https://github.com/marlonferreira1800-hue" target="_blank" rel="noopener noreferrer">Visit GitHub</a>
+          <a href="https://www.linkedin.com/in/marlon-/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </p>
       </div>
     </section>
-
   </main>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-links-row">
-          <a href="#home">Home</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#experience">Trajectory</a>
-          <a href="#contact">Contact</a>
-          <a href="https://github.com/marlonferreira1800-hue" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-        <p>
-          Designed by <strong>Marlon Ferreira</strong> in the aesthetic of <em>Wondering.app</em> &amp; <em>MedAsclepio</em>.
-        </p>
-        <p style="color: var(--text-muted); font-size: 0.8rem;">
-          © 2026 Marlon Ferreira. Continuous innovation in AI, Digital Health &amp; Visual Computing.
-        </p>
-      </div>
+  <footer class="footer">
+    <div class="wrap">
+      <span>Designed and developed by <a href="https://github.com/marlonferreira1800-hue" target="_blank" rel="noopener noreferrer">Marlon Ferreira</a>.</span>
+      <span>© <span id="year">2026</span> Marlon Ferreira. All rights reserved.</span>
     </div>
   </footer>
 
-  <!-- Toast Notification -->
-  <div class="toast-notice" id="toastNotice">
-    <svg style="width: 16px; height: 16px; color: var(--accent-primary);" viewBox="0 0 32 32">
-      <path fill="currentColor" d="M16 2 L19.5 12.5 L30 16 L19.5 19.5 L16 30 L12.5 19.5 L2 16 L12.5 12.5 Z"/>
-    </svg>
-    <span class="toast-msg">Notification</span>
-  </div>
+  <button id="to-top" type="button" aria-label="Back to top">↑</button>
 
-  <!-- JavaScript -->
   <script src="../js/main.js"></script>
-  <script data-goatcounter="https://marlonferreira.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script data-goatcounter="https://marlonferreira.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
